@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17275b"><title>永遠不會停止的雨｜憂愁魔</title>
+<style>
+:root{--glass:rgba(12,24,64,.76);--line:#d9eaff55;--white:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:#15245a;color:var(--white);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+.stage{height:100svh;min-height:620px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 10%,#9ab8f866,transparent 48%),#17275b}
+.bg{position:absolute;inset:0;z-index:-3;background:url("assets/sorrow-world.png") center/cover no-repeat;filter:brightness(.78) saturate(1.15);transition:filter 1.5s}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1b286522 35%,#101b48aa)}
+.glow{position:absolute;inset:-15%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 12% 72%,#f3a9e64a,transparent 30%),radial-gradient(ellipse at 85% 28%,#9bcaff55,transparent 35%);filter:blur(35px);animation:float 13s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(2%,-2%) scale(1.08)}}
+.top{position:absolute;top:20px;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:center;z-index:4;font-size:11px;letter-spacing:.2em;color:#e1edff}
+.top button{border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:white;background:#1b326b99;cursor:pointer}
+.heading{position:absolute;top:11%;left:0;right:0;text-align:center;text-shadow:0 3px 25px #15265e;pointer-events:none}
+.heading small{letter-spacing:.35em;color:#dce9ffb8}.heading h1{font-size:clamp(25px,4vw,48px);font-weight:500;letter-spacing:.14em;margin:12px 0}.heading p{font-size:12px;letter-spacing:.2em;color:#e2ecffb8}
+.points{position:absolute;inset:0;z-index:2;pointer-events:none}.point{pointer-events:auto;position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid #e9f5ffcc;background:#b5d9ff35;color:white;box-shadow:0 0 24px #a9d5ff88;cursor:pointer;animation:pulse 2.5s infinite}
+.point:after{content:"";position:absolute;inset:11px;border:1px solid white;border-radius:50%}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 34px #c7e5ff}}
+#sky{top:24%;left:49%}#water{bottom:29%;left:49%}#figure{top:50%;left:55%}
+.dialog-wrap{position:absolute;z-index:5;bottom:clamp(14px,4vh,38px);left:50%;transform:translateX(-50%);width:min(850px,calc(100% - 30px))}
+.dialog{border:1px solid var(--line);border-radius:20px;padding:18px 22px 15px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 18px 65px #07102c99,inset 0 1px #fff2}
+.meta{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:#a9c9f5;margin-bottom:10px}
+#words{font-size:clamp(14px,1.5vw,17px);line-height:1.9;min-height:58px;white-space:pre-line}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.hint{font-size:11px;color:#b8c9e6a8;line-height:1.5}
+button.primary{border:1px solid #e0efff99;border-radius:30px;padding:10px 20px;background:linear-gradient(120deg,#dcecff,#a9d0ff);color:#142653;cursor:pointer}
+button.primary:disabled{opacity:.35;cursor:not-allowed}
+.overlay{display:none;position:fixed;inset:0;z-index:10;background:#07112bd9;backdrop-filter:blur(12px);place-items:center;padding:18px}
+.overlay.show{display:grid}.panel{width:min(620px,100%);border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(145deg,#203a78,#111d49);box-shadow:0 20px 80px #03091d}
+.kicker{font-size:10px;letter-spacing:.25em;color:#a9ceff}.panel h2{font-size:22px;font-weight:500;letter-spacing:.1em;margin:10px 0}.panel p{font-size:14px;line-height:1.9;color:#e1ebff}.panelfoot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.item{border:1px solid #d9eaff44;border-radius:14px;min-height:105px;background:#ffffff0b;color:white;cursor:pointer;display:grid;place-content:center;gap:8px}.item b{font-size:26px;font-weight:400}.item small{font-size:12px}.item.done{background:#9ccaff33;border-color:#cce6ff}.item.done:after{content:"已探索";font-size:10px;color:#bde1ff}
+.progress{height:3px;background:#ffffff22;margin:14px 0;border-radius:8px}.progress span{display:block;height:100%;width:0;background:#d1e8ff;transition:width .3s}
+@media(max-width:600px){body{overflow:auto}.stage{min-height:100svh}.heading{top:13%}.dialog-wrap{bottom:12px;width:calc(100% - 20px)}.dialog{padding:15px}.hint{max-width:52%}.grid{grid-template-columns:repeat(2,1fr)}.item{min-height:85px}.point{width:37px;height:37px}}
+</style></head>
+<body><main class="stage">
+<div class="bg" id="bg"></div><div class="glow"></div>
+<header class="top"><span>DREAM THEATRE / 十魔軍</span><button id="sound">雨聲：關閉</button></header>
+<div class="heading"><small>SECOND DEMON · SORROW</small><h1>永遠不會停止的雨</h1><p>有些雨，落在心裡。</p></div>
+<div class="points" id="points" hidden><button class="point" id="sky" aria-label="觀察天空"></button><button class="point" id="water" aria-label="觀察水面"></button><button class="point" id="figure" aria-label="觀察身影"></button></div>
+<section class="dialog-wrap"><div class="dialog"><div class="meta"><span id="speaker">夢境紀錄・未知</span><span id="chapter">PROLOGUE</span></div><div id="words">……</div><div class="actions"><span class="hint" id="hint">點擊繼續，讓世界慢慢顯現。</span><button class="primary" id="next">繼續 →</button></div></div></section>
+</main>
+<div class="overlay" id="modal"><div class="panel"><div class="kicker" id="mk">WORLD OBJECT</div><h2 id="mt"></h2><p id="md"></p><div class="panelfoot"><span class="hint" id="mh"></span><button class="primary" id="mc">收下線索</button></div></div></div>
+<div class="overlay" id="explore"><div class="panel"><div class="kicker">FOUR FRAGMENTS / 記憶碎片</div><h2>雨霧裡漂浮的東西</h2><p>點選四件物品，看看它們映照出什麼樣的心情。探索順序不限。</p><div class="grid">
+<button class="item" data-id="money"><b>◉</b><small>金色硬幣</small></button><button class="item" data-id="work"><b>▤</b><small>工作識別證</small></button><button class="item" data-id="achievement"><b>♜</b><small>獎盃</small></button><button class="item" data-id="love"><b>▧</b><small>舊相框</small></button></div>
+<div class="progress"><span id="bar"></span></div><div class="panelfoot"><span class="hint" id="count">已找到 0 / 4 個線索</span><button class="primary" id="finish" disabled>繼續 →</button></div></div></div>
+<script>
+const E=id=>document.getElementById(id),words=E("words"),next=E("next");let step=0,seen=new Set(),found=new Set(),release=0,audio=null;
+const script=[
+["夢境紀錄・未知","PROLOGUE","眼前的畫面突然閃爍。聲音像被抽走一樣，四周只剩下細微的滴答聲。","點擊繼續，進入這場雨。"],
+["內心旁白","ARRIVAL","你睜開眼睛，發現自己站在一片陌生的空間。天空被藍色雲層覆蓋，雨水落在沒有盡頭的水面上。","再靠近一些。"],
+["內心旁白","A DISTANT FIGURE","遠方有一道模糊的身影。你看不清他的模樣，但他似乎一直站在雨裡。","繼續前進。"],
+["內心旁白","OBSERVE","身影逐漸清晰：藍色雨衣、低垂的頭，以及頭頂不斷落雨的雲。他沒有說話，也沒有看向你。","點擊畫面上的光點，觀察這個世界。"],
+["內心旁白","THE CLUES","你注意到，他的雙手像是緊緊握著什麼。雨沒有停，而他似乎也不打算鬆手。","繼續。"],
+["內心旁白","FOUR FRAGMENTS","幾件物品從雨霧中浮現。它們平凡得像日常生活的一部分，卻各自藏著一種不安。","探索四件漂浮的物品。"],
+["內心旁白","THE PATTERN","金錢、工作、成就、感情。你發現，令人不安的有時不是缺少，而是總覺得還不夠。","繼續。"],
+["內心旁白","THE REVEAL","還沒得到時，焦慮著如何爭取；好不容易得到，又時刻害怕失去。得了一分，心裡卻像還缺了九分。","看向那道沉默的身影。"],
+["內心旁白","SECOND DEMON","你終於理解這場雨的根源：因求而憂，因得而懼。這份患得患失，讓心始終無法安定。眼前的身影，是第二魔君——憂愁魔。","試著讓緊握的手，鬆開一點。"],
+["內心旁白","LET GO","你不必否定努力、珍惜或追求。只是，是否能不再讓害怕失去的心，緊緊抓住一切？","開始鬆開雙手。"],
+["內心旁白","GIVING","願意分享所擁有的，不代表失去一切。布施，是將只在意自身得失的心，慢慢轉為付出與分享。","繼續。"],
+["內心旁白","AFTER THE RAIN","雨聲漸漸變小。雲仍在，但不再那麼沉重。你帶著新的理解，走向遠方的出口。","完成這段旅程。"]
+];
+function line(n){step=n;let a=script[n];E("speaker").textContent=a[0];E("chapter").textContent=a[1];words.textContent=a[2];E("hint").textContent=a[3];E("points").hidden=!(n===2||n===3);next.textContent=n===5?"探索線索 →":n===9?"鬆開雙手 →":n===11?"重新觀看 ↺":"繼續 →";}
+function panel(k,t,d,h="線索已記錄"){E("mk").textContent=k;E("mt").textContent=t;E("md").textContent=d;E("mh").textContent=h;E("modal").classList.add("show");}
+E("mc").onclick=()=>E("modal").classList.remove("show");
+next.onclick=()=>{if(step===5){E("explore").classList.add("show");return}if(step===9){release=0;panel("INTERACTION / 轉化","鬆開一點","你看著那雙緊握的手。每點擊一次，手指便鬆開一些。","這不是丟掉珍惜的東西，而是不再被得失綁住。");E("mc").textContent="鬆開（0/3）";E("mc").onclick=()=>{release++;E("mc").textContent=release<3?`再鬆開一次（${release}/3）`:"完成";if(release===1)E("bg").style.filter="brightness(.9) saturate(1.1)";if(release===2)E("bg").style.filter="brightness(1) saturate(1.08)";if(release===3){E("bg").style.filter="brightness(1.12) saturate(1.08)";E("modal").classList.remove("show");E("mc").textContent="收下線索";E("mc").onclick=()=>E("modal").classList.remove("show");line(10)}};return}
+if(step===11){location.reload();return}line(Math.min(step+1,11));};
+const observations={sky:["天空的雨雲","雲層像是累積了很久的重量。雨水不斷落下，彷彿有些擔憂從未找到出口。"],water:["水面倒影","水面映著你的輪廓，卻被雨滴打散。你甚至看不清自己的表情。"],figure:["沉默的身影","他沒有說話。緊握的雙手，像是在守住某件不能失去的東西。"]};
+["sky","water","figure"].forEach(id=>E(id).onclick=()=>{if(seen.has(id))return;seen.add(id);panel("環境觀察",...observations[id]);if(seen.size===3)E("hint").textContent="你已觀察完畢，可以繼續。";});
+const fragments={
+money:["金色硬幣｜金錢","還沒得到時，擔心自己賺得不夠；存下一些後，又怕哪天不夠用。數字增加了，心卻沒有因此安定。"],
+work:["工作識別證｜工作","好不容易得到一份工作或升上職位，卻開始怕失業、怕業績不好、怕被取代。得到之後，新的擔憂又出現。"],
+achievement:["獎盃｜成就與認同","得到掌聲時短暫歡喜；讚數少了、表現不如預期，就懷疑自己是否不被喜歡。肯定似乎永遠不夠。"],
+love:["舊相框｜感情","明明珍惜著重要的人，卻反覆猜測、擔心感情生變。事情還沒發生，心已經先被未知的失去牽動。"]};
+E("explore").onclick=e=>{let b=e.target.closest("[data-id]");if(!b)return;let id=b.dataset.id;found.add(id);b.classList.add("done");E("count").textContent=`已找到 ${found.size} / 4 個線索`;E("bar").style.width=found.size*25+"%";E("finish").disabled=found.size!==4;panel("記憶碎片 / 已發現",...fragments[id],"這件物品已加入你的觀察紀錄。");};
+E("finish").onclick=()=>{E("explore").classList.remove("show");line(6)};
+E("sound").onclick=async()=>{if(!audio){try{let C=window.AudioContext||window.webkitAudioContext;audio=new C();let n=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.12;let s=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();s.buffer=n;s.loop=true;f.type="lowpass";f.frequency.value=650;g.gain.value=.1;s.connect(f);f.connect(g);g.connect(audio.destination);s.start();audio.source=s;E("sound").textContent="雨聲：開啟"}catch(e){E("sound").textContent="音效不可用"}}else{audio.source.stop();audio.close();audio=null;E("sound").textContent="雨聲：關閉"}};
+line(0);
+</script></body></html>
